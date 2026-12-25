@@ -9,10 +9,10 @@ An ultra-responsive native macOS application and CLI tool that performs live spa
 ### 1. Dual-Device Architecture & Instant Device Switching
 - **Segmented Device Switcher**: Seamlessly switch between **[💻 Mac Display]**, **[📱 Phone Display]**, and **[⚡ Unified Dual]** with a single click.
 - **Mac Telemetry**: Captures mouse clicks (left/right/double/drag), cursor coordinates $(X, Y)$, frontmost macOS applications, and deep UI elements via Apple Accessibility (`AXUIElementCopyElementAtPosition`).
-- **Android ADB Telemetry**: Connects directly to your ADB-attached phone (`100.98.113.116:5555`, Redmi Note 13 Pro 5G `garnet_in`), captures physical touchscreen evdev coordinates, and dynamically tracks foreground apps (`dumpsys window`).
+- **Android ADB Telemetry**: Connects directly to your ADB-attached phone ((configure your own ADB endpoint, e.g. `<device-ip>:5555`)), captures physical touchscreen evdev coordinates, and dynamically tracks foreground apps (`dumpsys window`).
 
 ### 2. Touch Taps & Directional Swipes on Phone
-- **Tap & Long-Press Interception**: Resolves screen pixel coordinates $(X, Y)$ on the phone display ($1220 \times 2712$), identifying whether you tapped or long-pressed within an active Android application (YouTube, WhatsApp, Telegram, Chrome, Settings).
+- **Tap & Long-Press Interception**: Resolves screen pixel coordinates $(X, Y)$ on the phone display (in device pixels), identifying whether you tapped or long-pressed within an active Android application (YouTube, WhatsApp, Telegram, Chrome, Settings).
 - **Directional Swipes & Gestures**:
   - Automatically calculates vector displacement $(\Delta X, \Delta Y)$, swipe distance, and velocity ($px/s$).
   - **Swipe Up**: Scans feeds and lists downward with velocity and pixel distance.
@@ -27,7 +27,7 @@ An ultra-responsive native macOS application and CLI tool that performs live spa
 
 ### 4. Natural English Narrative Engine
 - Formulates fluent sentences in real-time describing your actions across both devices:
-  - *"On your Phone (garnet), you swiped up (640 px at ~1420 px/s) to scroll down your feed in YouTube."*
+  - *"On your Phone, you swiped up (640 px at ~1420 px/s) to scroll down your feed in YouTube."*
   - *"On your Phone, you tapped at (540, 1120) inside WhatsApp."*
   - *"You clicked the primary 'Submit' button in Google Chrome [Antigravity Chat] at (1240, 890)."*
   - *"In Visual Studio Code, you entered an energetic 48-character typing sprint at 88 WPM."*
@@ -39,7 +39,7 @@ An ultra-responsive native macOS application and CLI tool that performs live spa
   - **Phone Mode**: Transforms into a sleek vertical phone frame with bezel and notch, plotting taps and drawing **glowing animated directional swipe vectors with arrows**!
   - **Unified Mode**: Tracks both devices concurrently in real time.
 - **Mini Floating HUD**: Shrinks the dashboard into a compact translucent pill that stays pinned to the desktop.
-- **1-Click Markdown Export**: Copies or writes directly into Obsidian Vault (`~/Documents/DOCUMENTS/ObsidianVault/ActionLens/`).
+- **1-Click Markdown Export**: Copies or writes directly into Obsidian Vault (to a local folder you configure).
 
 ---
 
@@ -76,7 +76,7 @@ actionlens status
 ## 🛠 Project Structure
 
 ```
-~/Developer/personal/ActionLens/
+ActionLens/
 ├── Package.swift                  # Swift 6.4 Package Manifest (macOS 14+)
 ├── Info.plist                     # App metadata & Accessibility permissions
 ├── Sources/
@@ -88,10 +88,10 @@ actionlens status
 │   │   ├── PhoneTracker.swift     # ADB kernel evdev touch/swipe stream
 │   │   ├── NarrativeEngine.swift  # English narrative generator
 │   │   ├── SessionManager.swift   # ObservableObject multi-device orchestrator
-│   │   └── MarkdownExporter.swift # Markdown dossier & ObsidianVault exporter
+│   │   └── MarkdownExporter.swift # Markdown dossier & Markdown exporter
 │   ├── ActionLensApp/             # SwiftUI Native GUI
 │   │   ├── ActionLensApp.swift    # App entry point
-│   │   ├── Theme.swift            # Obsidian dark glass styling
+│   │   ├── Theme.swift            # Dark glass styling
 │   │   ├── MainView.swift         # Master split dashboard & device switcher
 │   │   └── Components/
 │   │       ├── LiveNarrativeFeedView.swift   # Live English story cards
@@ -108,4 +108,4 @@ actionlens status
 ---
 
 ## 📄 License
-Copyright © 2026 OpenFrontier Labs. Built for Principal Systems Engineer Anurag Pareek (@krsna016).
+Copyright © 2026 OpenFrontier Labs. 
